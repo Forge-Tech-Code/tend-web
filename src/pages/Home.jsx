@@ -41,8 +41,21 @@ export default function Home() {
             </li>
           ))}
         </ol>
+        {/* Seasonal: take the Christmas half out in early January, and the rest at the end of January. */}
+        <section className="season">
+          <figure><img src={asset('photos/desk-christmas.webp')} width="1344" height="768" loading="lazy"
+            alt="A steaming mug and an open notebook beside fairy lights and fir, with snow at the window" /></figure>
+          <div>
+            <h2>The desk, dressed for Christmas.</h2>
+            <p>Tend has a Christmas look. Turn it on in Settings, whenever you like.</p>
+            <h2>Start the year with one small habit.</h2>
+            <p>A New Year's resolution does not have to be big. Pick one thing, and check it off today.</p>
+          </div>
+        </section>
         <section className="close">
           <h2>Tomorrow, again.</h2>
+          {/* What the app does today (`../tend`: ui/home). */}
+          <p className="what">Write down a few habits and check them off with one tap. See your days in a row and the last seven days. Miss one, and nobody scolds you.</p>
           <PlayButton />
           <p className="small">Android 8.0 and up · one-time purchase, no ads</p>
         </section>
