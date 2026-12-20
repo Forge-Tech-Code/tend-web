@@ -1,6 +1,6 @@
 # tend-web
 
-The website for Tend: landing page, privacy policy and terms. Live at https://forge-tech-code.github.io/tend-web/.
+The website for Tend: landing page, privacy policy and terms. Live at https://tendapp.xyz/.
 
 ```bash
 source ~/.nvm/nvm.sh   # Node 24
