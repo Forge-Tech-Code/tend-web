@@ -20,16 +20,6 @@ describe('page: Tend', () => {
       assert.ok(textOf(a).includes(siteInfo.price), `the button does not show ${siteInfo.price}`)
     }
   })
-
-  test('P06 the day runs in time order, and its evening only uses night pictures', () => {
-    const moments = [...loadPage('/').document.querySelectorAll('.day > li')]
-    const times = moments.map((li) => textOf(li.querySelector('time')))
-    assert.ok(times.length > 0)
-    assert.deepEqual(times, times.toSorted())
-    for (const li of moments.filter((m) => /dusk|night/.test(m.className))) {
-      for (const img of li.querySelectorAll('img')) assert.match(img.getAttribute('src'), /-night\.webp$/)
-    }
-  })
 })
 
 describe('page: Tend in the browser', () => {
@@ -99,5 +89,21 @@ describe('page: Tend in the browser', () => {
       assert.deepEqual(await theme(), [flipped, flipped], 'the choice is lost on the next page')
       await context.close()
     }
+  })
+  test('P06 checking off today adds one day, and a goal redraws the year', async () => {
+    const { page, context } = await visit('/')
+    const days = async () => parseInt(await page.locator('.status').textContent(), 10)
+    const dots = () => page.locator('.year i.on').count()
+    assert.equal(await page.locator('.year i').count(), 365)
+    const before = await days()
+    assert.equal(before, await dots())
+    await page.getByRole('button', { name: 'Stretch today' }).click()
+    assert.equal(await days(), before + 1)
+    assert.equal(await dots(), before + 1)
+    await page.getByRole('button', { name: '3 times a week' }).click()
+    assert.ok(await days() < before)
+    assert.equal(await days(), await dots())
+    assert.equal(await page.locator('.goals [aria-pressed="true"]').textContent(), '3 times a week')
+    await context.close()
   })
 })

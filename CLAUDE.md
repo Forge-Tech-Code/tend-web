@@ -4,13 +4,12 @@ The website for **Tend**. The app is `../tend`. Vite, React and vite-react-ssg, 
 
 ## The design
 
-One day from 07:00 to 23:00: each moment is a section, and the page darkens as the day passes (in the dark theme it starts dark). The moments are the `DAY` list in `Home.jsx`. Only the home page ends dark; the footer is dark everywhere.
+White, ink black and one hot orange. The year is the picture: a dot for each day (chosen by the owner on 2026-12-20). The big button
+fills in today, and the goal buttons redraw the year. The year in `Year.jsx` is made up and fixed, so the prerendered page and the
+browser agree: do not use the real date there.
 
 Light and dark follow the system until the visitor presses ◐ (stored as `theme` in `localStorage`; a
-script in `index.html` applies it before the first paint). Fonts: Lora and Quicksand.
-
-The pictures in `public/photos/` are AI-generated (`../tend/art/photos.sh`), not photographs: never
-present them as real photos or app screenshots.
+script in `index.html` applies it before the first paint). Font: Hanken Grotesk. There are no pictures.
 
 ## Commands
 
@@ -34,7 +33,7 @@ Playwright browser download.
 - Never write a root-relative `/…` path; pages one directory down use `asset(path, depth)`.
 - A new page needs an entry in `routes.jsx` twice: `routes` and `PAGES`. It also needs one in `tests/site.config.mjs`.
 - `src/pages/Privacy.jsx` mirrors `../tend/PRIVACY.md`. Change both together.
-- Colours in `src/index.css` match the app's `ui/theme/Palette.kt`.
+- The app gets the same look in its version 1.2.0 (`ui/theme/Palette.kt`). Until that ships, its colours and fonts differ.
 
 ## Seasonal copy
 
@@ -44,7 +43,7 @@ early January and the second at the end of January, together with the store text
 ## What is placeholder
 
 The terms (an unreviewed draft). The Play link 404s until the
-app is listed. There are no app screenshots yet.
+app is listed.
 
 ## Publishing
 

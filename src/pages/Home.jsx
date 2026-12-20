@@ -1,63 +1,61 @@
+import { useState } from 'react'
 import Layout from '../components/Layout'
 import PlayButton from '../components/PlayButton'
 import Seo from '../components/Seo'
 import ThemeButton from '../components/ThemeButton'
-import { asset } from '../images'
+import Year, { GOALS, yearOf } from '../components/Year'
 
-// One day, top to bottom. `sky` darkens the page; dusk and night always use the night picture.
-const DAY = [
-  { at: '07:00', name: 'First kettle', line: 'Before anything else.', photo: 'kettle', sky: 'morning' },
-  { at: '08:00', name: 'Stretch', line: 'Five minutes counts.', photo: 'stretch', sky: 'morning' },
-  { at: '13:00', name: 'A few lines', line: 'Write one thing down.', photo: 'desk', sky: 'noon' },
-  { at: '21:00', name: 'Bath', line: 'Let the day go.', photo: 'bath', sky: 'dusk' },
-  { at: '23:00', name: 'Lights out', line: 'Rest is a habit too.', photo: 'bed', sky: 'night' },
+/** What the app does today (`../tend`: ui/home, widget/). */
+const WHAT = [
+  ['Goals that fit your week', 'Every day, some days, or a number of times a week. Rest days never break your row.'],
+  ['On your home screen', 'A widget with today\'s habits. One tap each.'],
+  ['Forgot to check one off?', 'Tap the day and set it right.'],
+  ['Nobody else\'s business', 'No account, no ads, no permissions, no internet access.'],
 ]
 
-function Photo({ name, alt, evening }) {
-  const img = (time, cls) => (
-    <img className={cls} src={asset(`photos/${name}-${time}.webp`)} width="1344" height="768" loading="lazy" alt={alt} />
-  )
-  if (evening) return img('night')
-  return <>{img('day', 'light')}{img('night', 'dark')}</>
-}
-
 export default function Home() {
+  const [done, setDone] = useState(false)
+  const [goal, setGoal] = useState(0)
+  const year = yearOf(goal, done)
+  const total = year.flatMap((m) => m.days).filter((d) => d.split(' ').includes('on')).length
   return (
     <Layout>
-      <Seo title="Tend: a gentle habit tracker for Android" description="Small habits, quietly growing. One-time purchase on Google Play." />
+      <Seo title="Tend: a gentle habit tracker for Android" description="One small dot a day: your year on one page, and a widget for your home screen. One-time purchase on Google Play." />
+      <header className="bar wrap"><span className="name">Tend</span><PlayButton label="Get Tend" className="short" /><ThemeButton /></header>
       <main>
-        <header className="dawn">
-          <div className="corner"><ThemeButton /></div>
-          <h1>Tend</h1>
-          <p>Small habits, quietly growing.</p>
-        </header>
-        <ol className="day">
-          {DAY.map((m) => (
-            <li key={m.at} className={m.sky}>
-              <div className="moment">
-                <figure><Photo name={m.photo} alt={m.name} evening={m.sky === 'dusk' || m.sky === 'night'} /></figure>
-                <div><time>{m.at}</time><h2>{m.name}</h2><p>{m.line}</p></div>
-              </div>
-            </li>
-          ))}
-        </ol>
-        {/* Seasonal: take the Christmas half out in early January, and the rest at the end of January. */}
-        <section className="season">
-          <figure><img src={asset('photos/desk-christmas.webp')} width="1344" height="768" loading="lazy"
-            alt="A steaming mug and an open notebook beside fairy lights and fir, with snow at the window" /></figure>
-          <div>
-            <h2>The desk, dressed for Christmas.</h2>
-            <p>Tend has a Christmas look. Turn it on in Settings, whenever you like.</p>
-            <h2>Start the year with one small habit.</h2>
-            <p>A New Year's resolution does not have to be big. Pick one thing, and check it off today.</p>
+        <section className="hero wrap">
+          <div className="say">
+            <div>
+              <h1>One small dot a day.</h1>
+              <p>Tend is a gentle habit tracker. Check off a small thing, and watch the year fill in.</p>
+            </div>
+            <button type="button" className="do" aria-pressed={done} onClick={() => setDone(!done)}>{done ? 'Done today' : 'Stretch today'}</button>
+          </div>
+          <Year year={year} />
+          <div className="under">
+            <p><strong className="status" aria-live="polite">{total} days.</strong> A sample year. An empty dot is just a day off.</p>
+            <div className="goals">
+              {GOALS.map((name, i) => <button key={name} type="button" aria-pressed={i === goal} onClick={() => setGoal(i)}>{name}</button>)}
+            </div>
           </div>
         </section>
-        <section className="close">
-          <h2>Tomorrow, again.</h2>
-          {/* What the app does today (`../tend`: ui/home). */}
-          <p className="what">Write down a few habits and check them off with one tap. See your days in a row and the last seven days. Miss one, and nobody scolds you.</p>
-          <PlayButton />
-          <p className="small">Android 8.0 and up · one-time purchase, no ads</p>
+        <section className="kind">
+          <div className="wrap">
+            <h2>Missed a day? Begin again today.</h2>
+            <ul className="what">
+              {WHAT.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
+            </ul>
+          </div>
+        </section>
+        {/* Seasonal: take the Christmas sentence out in early January. At the end of January, give this section a heading and text without the New Year. */}
+        <section className="buy">
+          <div className="wrap">
+            <div>
+              <h2>365 empty dots start on January 1.</h2>
+              <p>Start the year with one small habit. Five minutes counts. One payment, no subscription, Android 8.0 and up. There is a Christmas look, in Settings.</p>
+            </div>
+            <PlayButton />
+          </div>
         </section>
       </main>
     </Layout>
