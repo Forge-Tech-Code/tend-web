@@ -8,9 +8,10 @@ import Year, { GOALS, yearOf } from '../components/Year'
 /** What the app does today (`../tend`: ui/home, widget/). */
 const WHAT = [
   ['Goals that fit your week', 'Every day, some days, or a number of times a week. Rest days never break your row.'],
+  ['Reminders, if you want them', 'Give a habit its own time. Never a word once it is done.'],
   ['On your home screen', 'A widget with today\'s habits. One tap each.'],
   ['Forgot to check one off?', 'Tap the day and set it right.'],
-  ['Nobody else\'s business', 'No account, no ads, no permissions, no internet access.'],
+  ['Nobody else\'s business', 'No account, no ads, no tracking, no internet access.'],
 ]
 
 export default function Home() {

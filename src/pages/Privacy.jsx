@@ -8,8 +8,9 @@ export default function Privacy() {
     <Prose title="Privacy">
       <Seo title="Privacy · Tend" description="Tend keeps everything on your phone." path="privacy/" />
       <p className="lede">
-        Tend, an app by Forge-Tech LLC, has no account, no analytics, no advertising and no tracking. It asks for no permissions and has no
-        internet access: what you put in it stays on your phone. Phone backups to Google are switched off, so
+        Tend, an app by Forge-Tech LLC, has no account, no analytics, no advertising and no tracking. It has no
+        internet access: what you put in it stays on your phone. Reminders are optional, and made on the phone itself:
+        Tend asks to send notifications only when you set one. Phone backups to Google are switched off, so
         uninstalling the app deletes your data.
       </p>
 
