@@ -3,7 +3,7 @@
 The website for Tend: landing page, privacy policy and terms. Live at https://tendapp.xyz/.
 
 ```bash
-source ~/.nvm/nvm.sh   # Node 24
+source ~/.nvm/nvm.sh   # Node 24 or newer (CI uses 26)
 npm ci && npm run dev  # http://localhost:5173
 npm run build          # prerenders to dist/
 npm test               # checks dist/, so build first
