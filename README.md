@@ -1,4 +1,4 @@
-# tend-web
+# tendapp-dot-xyz
 
 The website for Tend: landing page, privacy policy and terms. Live at https://tendapp.xyz/.
 

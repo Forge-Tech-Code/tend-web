@@ -47,7 +47,7 @@ app is listed.
 
 ## Publishing
 
-The repo is `Forge-Tech-Code/tend-web` on GitHub, and it is **public**. Commit messages carry no
+The repo is `Forge-Tech-Code/tendapp-dot-xyz` on GitHub, and it is **public**. Commit messages carry no
 `Co-Authored-By` or session trailers. `.github/workflows/deploy.yml` deploys every push to `main` to
 https://tendapp.xyz/
 (the github.io address redirects there), and Play's privacy policy link points there.
