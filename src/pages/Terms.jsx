@@ -11,7 +11,7 @@ export default function Terms() {
         These terms cover the Tend app, made by <a href={site.companyUrl}>{site.company}</a>. By using Tend you
         agree to them.
       </p>
-      <p>Last updated 20 December 2026.</p>
+      <p>Last updated 25 December 2026.</p>
 
       <h2>Buying Tend</h2>
       <p>
@@ -21,8 +21,9 @@ export default function Terms() {
 
       <h2>Your data is yours</h2>
       <p>
-        What you add stays on your phone; see the <a href="../privacy/">privacy policy</a>. Uninstalling the app or
-        losing the phone loses it.
+        What you add stays on your phone, unless you save a backup file yourself; see
+        the <a href="../privacy/">privacy policy</a>. Uninstalling the app or losing the phone loses anything you
+        haven't saved in a backup file. Keeping that file safe is up to you.
       </p>
 
       <h2>Responsibility</h2>
